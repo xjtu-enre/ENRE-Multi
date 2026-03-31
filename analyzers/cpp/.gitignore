@@ -1,0 +1,8 @@
+# exclude everything except directory foo/bar
+*.class
+*_node.json
+*_edge.json
+test1_out.json
+.DS_Store
+tests
+target/

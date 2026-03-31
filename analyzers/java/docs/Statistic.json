@@ -1,0 +1,37 @@
+{
+  "entity": {
+    "Package": 3,
+    "File": 1,
+    "Class": 7,
+    "Enum": 1,
+    "Interface": 2,
+    "Annotation": 1,
+    "Variable": 12,
+    "Method": 8,
+    "Annotation Member": 6,
+    "Enum Constant": 3
+  },
+  "dependency": {
+    "Annotate": 3,
+    "Call": 6,
+    "Cast": 1,
+    "Define": 8,
+    "Contain": 7,
+    "Implement": 6,
+    "Inherit": 5,
+    "Import": 6,
+    "Override": 1,
+    "Set": 3,
+    "UseVar": 7,
+    "Typed": 2,
+    "Modify": 2,
+    "Reflect": 5,
+    "Parameter": 2
+  },
+  "command": {
+    "AOSP": "java E:\\Android\\base base -a E:\\aidl -hd E:\\Android\\hiddenapi-flags.csv",
+    "TEST": "java C:\\Users\\98703\\IdeaProjects\\helloJDT helloJDT -d E:\\temp\\helloJDT -d D:\\test_project\\helloJDT",
+    "1214": "java C:\\Users\\98703\\IdeaProjects\\helloJDT helloJDT -e .\\third_party_example.xlsx -o 1213 -s",
+    "halo": "java D:\\test_project\\halo-1.4.10 halo-1.4.10"
+  }
+}

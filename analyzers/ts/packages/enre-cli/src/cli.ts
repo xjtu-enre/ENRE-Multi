@@ -1,0 +1,71 @@
+import {Command, InvalidOptionArgumentError} from 'commander';
+import path from 'path';
+// @ts-ignore
+import pkg from '#package.json' assert {type: 'json'};
+
+const cli = new Command();
+
+cli
+  .description('A static source code entity relationship extractor for ECMAScript and TypeScript.')
+  .version(pkg.version)
+  .option('-i, --input <path...>',
+    'specify path(s) to file or directory')
+  .option('-o, --output <file path>/false',
+    'specify where to output the analyse results\nuse extension \'.json\' (default) or \'.lsif\' to specify format',
+    (v) => {
+      if (v === 'false') {
+        return false;
+      }
+
+      const ext = path.extname(v);
+      if (['.json', '.lsif'].indexOf(ext) === -1) {
+        throw new InvalidOptionArgumentError('Output file path has to end with a valid extension name.');
+      }
+      return v;
+    },
+    './output.json')
+  .option('-e, --exclude <name...>',
+    'specify file or directory name to be excluded from analysis')
+  .option('-v, --verbose',
+    'enable to print more message while processing', false)
+  .option('-g, --callgraph <file path>/false',
+    'specify where to output the callgraph\nuse extension \'.json\' (default) or \'.lsif\' to specify format',
+    (v) => {
+      if (v === 'false') {
+        return false;
+      }
+
+      const ext = path.extname(v);
+      if (['.json', '.lsif'].indexOf(ext) === -1) {
+        throw new InvalidOptionArgumentError('Output file path has to end with a valid extension name.');
+      }
+      return v;
+    })
+    .option('-R, --RTA <file path>/false',
+      'specify where to output the callgraph\nuse extension \'.json\' (default) or \'.lsif\' to specify format',
+      (v) => {
+        if (v === 'false') {
+          return false;
+        }
+  
+        const ext = path.extname(v);
+        if (['.json', '.lsif'].indexOf(ext) === -1) {
+          throw new InvalidOptionArgumentError('Output file path has to end with a valid extension name.');
+        }
+        return v;
+      })
+      .option('-P, --PTA <file path>/false',
+        'specify where to output the callgraph\nuse extension \'.json\' (default) or \'.lsif\' to specify format',
+        (v) => {
+          if (v === 'false') {
+            return false;
+          }
+    
+          const ext = path.extname(v);
+          if (['.json', '.lsif'].indexOf(ext) === -1) {
+            throw new InvalidOptionArgumentError('Output file path has to end with a valid extension name.');
+          }
+          return v;
+        });;
+
+export default cli;
