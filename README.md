@@ -1,41 +1,41 @@
 # ENRE-Multi
 
-ENRE-Multi consolidates the `java`, `cpp`, and `ts` analyzer branches into a single repository while keeping each analyzer isolated in its own directory.
+ENRE-Multi 将 `java`、`cpp`、`ts` 三个分析器分支合并到同一个仓库中，同时保持各语言分析器实现彼此隔离，避免过度融合。
 
-## Repository Layout
+## 仓库结构
 
 ```text
 analyzers/
-  java/  # Imported from branch `java`
-  cpp/   # Imported from branch `cpp`
-  ts/    # Imported from branch `ts`
+  java/  # 从 java 分支导入
+  cpp/   # 从 cpp 分支导入
+  ts/    # 从 ts 分支导入
 scripts/
   enre.ps1
   enre.sh
 README.md
 ```
 
-Each analyzer keeps its original source tree, documents, and language-specific configuration under its own subdirectory. Root-level conflicts are resolved by relocation instead of overwriting.
+每个分析器都保留原有源码树、文档和语言特定配置，统一放在自己的子目录下。根目录冲突优先通过目录拆分解决，不直接互相覆盖。
 
-## Unified Entry
+## 统一入口
 
-The root `scripts` directory provides a thin dispatcher that forwards commands to the corresponding analyzer.
+根目录下提供了一层很薄的分发脚本，只负责把命令转发到对应语言分析器。
 
-PowerShell:
+PowerShell：
 
 ```powershell
 ./scripts/enre.ps1 build <java|cpp|ts>
-./scripts/enre.ps1 run <java|cpp|ts> [analyzer args...]
+./scripts/enre.ps1 run <java|cpp|ts> [分析器原生参数...]
 ```
 
-Bash:
+Bash：
 
 ```bash
 ./scripts/enre.sh build <java|cpp|ts>
-./scripts/enre.sh run <java|cpp|ts> [analyzer args...]
+./scripts/enre.sh run <java|cpp|ts> [分析器原生参数...]
 ```
 
-Examples:
+示例：
 
 ```powershell
 ./scripts/enre.ps1 build java
@@ -48,39 +48,39 @@ Examples:
 ./scripts/enre.ps1 run ts -i D:\code\demo-ts -o D:\code\demo-ts\output.json
 ```
 
-## Analyzer Notes
+## 各分析器说明
 
 `java`
 
-- Location: `analyzers/java`
-- Original docs: `analyzers/java/docs`
-- Build: Maven project
-- Run: the unified script prefers a built jar under `target/`, then falls back to the versioned jars already stored under `analyzers/java/jar/`
+- 位置：`analyzers/java`
+- 原始文档：`analyzers/java/docs`
+- 构建方式：Maven
+- 运行方式：统一脚本优先使用 `target/` 下构建出的 jar；如果不存在，则回退到 `analyzers/java/jar/` 下已保存的版本化 jar
 
 `cpp`
 
-- Location: `analyzers/cpp`
-- Original docs: `analyzers/cpp/docs`
-- Build: Maven project
-- Run: requires a packaged jar generated from `analyzers/cpp/target/`
+- 位置：`analyzers/cpp`
+- 原始文档：`analyzers/cpp/docs`
+- 构建方式：Maven
+- 运行方式：统一脚本使用 `analyzers/cpp/target/` 下打包生成的 jar
 
 `ts`
 
-- Location: `analyzers/ts`
-- Original docs: `analyzers/ts/docs`
-- Build: `npm install` and `npm run build`
-- Run: forwards to `packages/enre-cli/lib/index.js`
+- 位置：`analyzers/ts`
+- 原始文档：`analyzers/ts/docs`
+- 构建方式：`npm install` 和 `npm run build`
+- 运行方式：统一脚本转发到 `packages/enre-cli/lib/index.js`
 
-## Native Entrypoints
+## 原生入口
 
-The merged repository does not rewrite analyzer internals. If you prefer the original language-specific workflows, use each analyzer directly inside its own directory:
+这次合并不重写各分析器内部逻辑。如果需要使用各自原本的工作流，可以直接进入对应子目录：
 
-- Java: `analyzers/java/README.md`
-- Cpp: `analyzers/cpp/README.md`
-- TS: `analyzers/ts/README.md`
+- Java：`analyzers/java/README.md`
+- Cpp：`analyzers/cpp/README.md`
+- TS：`analyzers/ts/README.md`
 
-## Scope of This Merge
+## 合并原则
 
-- Analyzer implementations stay separated by language.
-- Root-level adaptation is intentionally lightweight.
-- Shared behavior is limited to command dispatch and repository-level documentation.
+- 各语言分析器实现按目录隔离，不混写内部实现。
+- 根目录只增加轻量适配层，不重写核心逻辑。
+- 统一能力仅限于仓库组织、命令分发和总说明文档。
